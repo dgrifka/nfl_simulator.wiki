@@ -1,5 +1,7 @@
 # Reading a deserve-to-win figure
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 A game's adjudication ships as a small set of figures: a distribution, a
 ledger, and a verdict bucket. This page is how to read them — and, just as
 important, what they do not claim.

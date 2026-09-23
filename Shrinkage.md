@@ -1,5 +1,7 @@
 # Shrinkage: why a 10-of-12 season is not an 83% team
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 A team that recovered 10 of its own 12 fumbles looks like a great
 fumble-recovery team. It is not — it is a lucky one — and the machinery that
 says so with a number, rather than a shrug, is the hierarchical rate model.

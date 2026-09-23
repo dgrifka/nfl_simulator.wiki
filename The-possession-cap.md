@@ -1,5 +1,7 @@
 # The possession cap
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 The hands-on-the-ball class prices dozens of events per game, and events on
 the same drive are not independent: had the biggest one gone the other way,
 the smaller ones after it might never have happened. Adding them up as

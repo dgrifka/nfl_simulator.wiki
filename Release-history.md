@@ -2,8 +2,41 @@
 
 Every release is a ship record in the numbered documents, with its gates
 fixed before the code was measured. This page is the short version — what
-each version changed and how much actually moved. All corpus counts are over
+each version changed and how much actually moved. It runs newest first. All corpus counts are over
 the 2,761 games of 2016–2025 unless a row says otherwise.
+
+## v2.1.0 — the process meter (docs 75, 76)
+
+A different model, not a new version of the old one. The event-by-event
+adjudication is retired; the verdict now comes from two numbers per team — its
+success rate and its yards per play, each folding a takeaway in — through
+weights fit on 2016–2023 and 40,000 draws per game at a scale of 5.4528.
+
+**v2.0.0 was never cut.** The library's version number tracks the model label
+rather than the package's own history, and v2.0 was the two-week interim
+definition that preceded the takeaway-fold fix: it charged a takeaway as a play
+in *both* inputs, and it was posted but never released as a library.
+
+What v2.1 changed against that interim definition is one denominator. Yards per
+play credits a takeaway's return yards and divides by the team's own plays
+alone, so a team is no longer charged a play in its yards per play for
+intercepting the ball ([The takeaway fold](The-takeaway-fold)). The published
+percent moves about 2 points on a typical game. It does not forecast the next
+game better — the gap is −0.0007 log loss with an interval of [−0.0018,
++0.0004], which does not clear zero — and it describes the finished game
+markedly better, Brier 0.1503 to 0.1436 and log loss 0.4554 to 0.4376. It was
+adopted on the definition rather than on the numbers, and the record says so in
+those words.
+
+The scale moved with the model, 5.8741 to 5.4528, so the percents are sharper
+by construction ([Why the scale is 5.4528](Why-the-scale-is-5.4528)).
+
+---
+
+# v1 (retired 2026-09-17)
+
+Everything below is the previous model. Its code is at tag
+[v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).
 
 ## v1.0 — the original adjudication
 
@@ -96,4 +129,4 @@ the moved games are asserted on every test run from committed fixtures
 
 ---
 
-*The record: docs 05b, 19, 31, 68, 73, 74. Also quoted here: docs 05, 07, 67.*
+*The record: docs 75, 76 for v2.1.0; docs 05b, 19, 31, 68, 73, 74 for v1. Also quoted here: docs 05, 07, 67.*

@@ -1,5 +1,7 @@
 # Dropped picks
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 A **dropped pick** is an interception-worthy throw the quarterback got away
 with because the defender failed to secure the ball. It is the most common
 "luck adjustment" a reader of any public analysis asks about, and it is the

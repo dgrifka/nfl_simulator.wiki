@@ -1,5 +1,7 @@
 # What the verdict covers, by season
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 Every game gets **one** deserve-to-win verdict. Which luck components feed
 it depends on the season, because the data does:
 

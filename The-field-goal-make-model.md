@@ -1,5 +1,7 @@
 # The field-goal make model
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 For fumbles, the league class rate is the whole answer. For kicks it cannot
 be: kicker skill is real, and charging a kicker with bad luck for missing a
 55-yarder at the league rate would misprice both the good kickers and the bad

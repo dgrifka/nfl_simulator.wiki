@@ -1,5 +1,7 @@
 # What counts as luck, and what was refused
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 The simulator neutralizes far fewer things than a casual "luck adjustment"
 would. Every candidate component was put through the same two gates, in a
 fixed order, and most were turned away. This page is the tour of the

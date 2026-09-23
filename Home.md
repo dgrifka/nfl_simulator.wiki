@@ -1,16 +1,13 @@
 # Home
 
-**nfl_simulator** re-adjudicates one NFL game by neutralizing luck, not by
-replaying plays. Most single-game outcomes mix what a team *did* (skill, and
-the choices that flow from it) with what *happened to it* — which way a loose
-ball bounced, whether a 48-yard field goal drifted inside the upright. For
-each play whose outcome contains a coin flip, the simulator replaces the
-realized Expected Points Added with its expectation, then re-flips every coin
-many times. The result is a distribution over deserved margins and a
-**deserve-to-win probability** for the game that actually got played —
-plus a luck ledger showing exactly which events moved it.
+**nfl_simulator** gives one deserve-to-win number per NFL game, from the plays
+each team ran. Each team gets two numbers from its own plays — its success rate
+and its yards per play, each folding a takeaway in — and weights fit on
+2016–2023 turn those into likely points. Forty thousand draws per game turn the
+two teams' uncertainty into a single share: **how often the home side's play
+wins**. It is a verdict on a game already played, not a forecast.
 
-This wiki explains the method one idea at a time, for a reader who wants the
+This wiki explains the model one idea at a time, for a reader who wants the
 explanation rather than the dated record. The numbered documents in
 [`docs/research/`](https://github.com/dgrifka/nfl_simulator/tree/main/docs/research)
 remain the record — every page here links its sources at the bottom.
@@ -19,20 +16,26 @@ remain the record — every page here links its sources at the bottom.
 
 | Page | What it explains |
 |---|---|
-| [The one rule](The-one-rule) | The single neutralization rule every component follows, and the one dial that sets full versus partial |
-| [What counts as luck, and what was refused](What-counts-as-luck) | Every candidate component, and why most were turned away |
-| [Shrinkage](Shrinkage) | Why a team that recovered 10 of 12 fumbles is not an 83% team |
-| [The field-goal make model](The-field-goal-make-model) | The kicker-hierarchical make-probability model: distance, weather, roof, elevation |
-| [Dropped picks](Dropped-picks) | Interceptable throws that escaped — the defense's hands, priced |
-| [Receiver drops](Receiver-drops) | The offense's mirror: catchable balls that hit the ground |
-| [The possession cap](The-possession-cap) | Why one drive can book at most its largest single "what if" |
-| [What the verdict covers, by season](What-the-verdict-covers-by-season) | One verdict per game; which luck components feed it depends on the season |
-| [Reading a deserve-to-win figure](Reading-a-deserve-to-win-figure) | How to read the distribution, the ledger, and the three verdict buckets |
-| [Release history](Release-history) | What each version changed, v1.0 through v1.4.1 |
+| [The process meter](The-process-meter) | The two inputs, the weights, and why the verdict is a distribution rather than a number |
+| [What counts as a play](What-counts-as-a-play) | The one filter, and the long list of things deliberately left out |
+| [The takeaway fold](The-takeaway-fold) | Why an interception is a play in one input and not in the other |
+| [Why 40,000 draws](Why-40000-draws) | The per-game seed, and the rule that picked the draw count before the answer was known |
+| [Why the scale is 5.4528](Why-the-scale-is-5.4528) | Counting the same noise once instead of twice, and the convention behind the last decimal |
+| [Reading a process-meter post](Reading-a-process-meter-post) | What each number on a post is, and what none of them claims |
+| [The luck-merchant line](The-luck-merchant-line) | The poster's display rule, which is not in the library |
+| [Release history](Release-history) | What each version changed, v1.0 through v2.1.0 |
 | [Glossary](Glossary) | Every term used on these pages, defined once |
+
+## The previous model (v1, retired 2026-09-17)
+
+Version 1 answered the same question a different way: it re-adjudicated a game
+event by event, replacing each coin flip's realized Expected Points Added with
+its expectation and bootstrapping the flips into a distribution. Its code is at
+tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3); its pages
+are grouped in the sidebar under *v1*, unchanged apart from a banner saying so.
 
 ## Links
 
 - **The repository:** [github.com/dgrifka/nfl_simulator](https://github.com/dgrifka/nfl_simulator)
-- **The write-up for a general reader:** [Who Deserved to Win? Pricing Luck in NFL Games](https://medium.com/@dmgrifka_64770/who-deserved-to-win-pricing-luck-in-nfl-games-02d5ae4ced91) (Medium)
-- **Data:** everything comes from the [nflverse](https://github.com/nflverse) project via [`nflreadpy`](https://github.com/nflverse/nflreadpy); the dropped-pick and receiver-drop charting is [FTN Data](https://ftndata.com)'s, delivered through nflverse.
+- **The write-up of the previous model for a general reader:** [Who Deserved to Win? Pricing Luck in NFL Games](https://medium.com/@dmgrifka_64770/who-deserved-to-win-pricing-luck-in-nfl-games-02d5ae4ced91) (Medium)
+- **Data:** everything comes from the [nflverse](https://github.com/nflverse) project via [`nflreadpy`](https://github.com/nflverse/nflreadpy). The process meter reads play-by-play only; v1's dropped-pick and receiver-drop components read [FTN Data](https://ftndata.com)'s charting, delivered through nflverse.

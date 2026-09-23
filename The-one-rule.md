@@ -1,5 +1,7 @@
 # The one rule
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 Every luck component in the simulator — a fumble, a field goal, an extra
 point, a dropped interception, a receiver drop — is neutralized by the same
 rule. There are no bespoke mechanisms per component; the differences between

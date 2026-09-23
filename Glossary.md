@@ -1,7 +1,53 @@
 # Glossary
 
 Every term these pages lean on, defined once. Where a definition carries a
-number, the number's source document is named.
+number, the number's source document is named. The first block is the model of
+record; the second holds the terms only the retired v1 pages use.
+
+## The process meter
+
+**Success rate** — the share of a team's plays that gained expected points: a
+play whose EPA is *above zero*. nflverse's own `success` flag, never recounted.
+A takeaway counts as one more play (doc 75 §1).
+
+**Yards per play** — a team's own yards plus the yards it returned a takeaway
+for, over the plays it actually ran. The takeaway is in the numerator and not
+the denominator. See [The takeaway fold](The-takeaway-fold).
+
+**Takeaway** — an interception or a fumble the opponent lost, credited to the
+team that took the ball. Successful for that team when the offense lost expected
+points on the play; EPA of exactly zero, or missing, is a failure (doc 75 §2).
+
+**Likely points** — what a team with that success rate and that yards per play
+usually scores, from a straight-line fit on the 4,190 team-games of 2016–2023:
+`-16.829 + 35.126 x success rate + 4.178 x yards per play` (doc 75 §4a).
+
+**Deserved margin** (process meter) — the home team's likely points minus the
+away team's. Note this is *not* v1's deserved margin, which was the actual
+margin with priced luck removed.
+
+**Closed form** — a distribution written down directly rather than searched for
+by a sampler. All three of the meter's posteriors are closed form, so there is
+no chain to run and nothing to check for convergence (doc 75 §1).
+
+**sigma_once (the scale)** — **5.4528** points: the residual allowance for the
+scoreboard wandering away from the process, with the sampling noise the draws
+already carry taken back out, so it is counted once rather than twice. See
+[Why the scale is 5.4528](Why-the-scale-is-5.4528).
+
+**n_y** — the number of plays a team's yards mean was taken over, carried
+separately from `n`, the plays its rate was taken over. The two differ by the
+team's takeaways (doc 76 §5).
+
+**Per-game seed** — one random generator per game, seeded from a SHA-256 hash of
+its game id, so a game's percent depends on the game and nothing else. See
+[Why 40,000 draws](Why-40000-draws).
+
+**Luck merchant** — the poster's display rule, not the model's: a team that won
+the game with a shown share of 47 or less. See
+[The luck-merchant line](The-luck-merchant-line).
+
+## v1 (retired 2026-09-17)
 
 **EPA (Expected Points Added)** — the change in expected points a play
 produced, from nflverse's play-by-play model. The simulator's accounting
@@ -108,4 +154,5 @@ threshold is set. See
 
 ---
 
-*The record: docs 00, 01, 02, 05. Also quoted here: docs 03, 33, 64.*
+*The record: docs 75, 76 for the process meter; docs 00, 01, 02, 05 for v1.
+Also quoted here: docs 03, 33, 64.*

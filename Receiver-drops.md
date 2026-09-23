@@ -1,5 +1,7 @@
 # Receiver drops
 
+> **This page describes the v1 model, retired at v2.1.0; the code is at tag [v1.4.3](https://github.com/dgrifka/nfl_simulator/tree/v1.4.3).**
+
 A **receiver drop** is a catchable ball the offense lost because its own
 receiver failed to secure it. It is the mirror of the
 [dropped pick](Dropped-picks) — the same hands-on-the-ball class with the
