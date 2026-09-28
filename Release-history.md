@@ -5,6 +5,14 @@ fixed before the code was measured. This page is the short version — what
 each version changed and how much actually moved. It runs newest first. All corpus counts are over
 the 2,761 games of 2016–2025 unless a row says otherwise.
 
+## v2.1.1 — a lighter install
+
+No number moves. The packages that only the previous model's research scripts
+import — the sampler stack, scikit-learn, plotly and the NetCDF backends — move
+out of the core dependencies into a `research` extra, so installing the library
+to score games no longer installs a sampler. The package description is
+rewritten for the process meter. Every verdict is identical to v2.1.0.
+
 ## v2.1.0 — the process meter (docs 75, 76)
 
 A different model, not a new version of the old one. The event-by-event
