@@ -5,6 +5,14 @@ fixed before the code was measured. This page is the short version — what
 each version changed and how much actually moved. It runs newest first. All corpus counts are over
 the 2,761 games of 2016–2025 unless a row says otherwise.
 
+## v2.1.2 — the checks prove more
+
+No number moves. The automated checks now build the package the way a user
+installs it and confirm the committed weights load from that install, where
+before they tested only the source tree. Three tests fail if any file states a
+different version, and the library reads its own version from the installed
+package rather than repeating it by hand. Every verdict is identical to v2.1.0.
+
 ## v2.1.1 — a lighter install
 
 No number moves. The packages that only the previous model's research scripts
