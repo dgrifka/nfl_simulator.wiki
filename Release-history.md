@@ -5,6 +5,14 @@ fixed before the code was measured. This page is the short version — what
 each version changed and how much actually moved. It runs newest first. All corpus counts are over
 the 2,761 games of 2016–2025 unless a row says otherwise.
 
+## v2.1.3 — the README catches up
+
+No number moves and no code changes. The README's status names the current
+release, its layout table lists every tracked directory, and its quickstart says
+that the ingest command also caches FTN charting, which only the previous model
+read. The publication checklist is marked as run. Every verdict is identical to
+v2.1.0.
+
 ## v2.1.2 — the checks prove more
 
 No number moves. The automated checks now build the package the way a user
